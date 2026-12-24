@@ -80,7 +80,7 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); ma
 .state { color: var(--soft); margin-top: .35rem; max-width: 90ch; min-height: 2.9em; }
 .filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
-.picker { display: grid; gap: 1.5rem; margin-top: 1rem; }
+.picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; }
 .picker h2 { margin-bottom: .5rem; }
 .picker h2 span { font-weight: 450; color: var(--soft); }
 .cams { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: .75rem; }

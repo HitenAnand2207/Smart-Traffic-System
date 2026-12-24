@@ -2,7 +2,7 @@
 
 Watch live public road cameras in London, California and Singapore while a vehicle detector counts, tracks and times the traffic, entirely in your browser.
 
-<!-- After deploying, put your link here: **Live demo: https://your-project.vercel.app** -->
+**Live demo: https://smart-traffic-live.vercel.app**
 
 There are two apps in this repository:
 
