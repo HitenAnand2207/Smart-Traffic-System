@@ -314,7 +314,9 @@ def process_video(video_path):
             models["speed_estimator"].update(detections)
 
             # 4. Analytics
-            models["analytics"].update_analytics(detections, frame_time)
+            models["analytics"].update_analytics(
+                detections, frame_time, frame.shape[0]
+            )
 
             # 5. Collision Detection
             models["collision_detector"].update(detections, frame_time)

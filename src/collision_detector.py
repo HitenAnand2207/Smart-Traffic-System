@@ -145,8 +145,8 @@ class CollisionDetector:
         rel_vel_x = vel2[0] - vel1[0]
         rel_vel_y = vel2[1] - vel1[1]
 
-        # Dot product to check if approaching
-        approaching_factor = (rel_vel_x * dx + rel_vel_y * dy) / (distance + 0.1)
+        # Closing speed: the gap shrinks when relative velocity opposes the offset
+        approaching_factor = -(rel_vel_x * dx + rel_vel_y * dy) / (distance + 0.1)
 
         # Risk calculation
         distance_risk = (
@@ -228,7 +228,7 @@ class CollisionDetector:
 
             rel_vel = np.array([vel2[0] - vel1[0], vel2[1] - vel1[1]])
             line_vec = (p2 - p1) / (relative_distance + 1e-6)
-            closing_speed = float(np.dot(rel_vel, line_vec))
+            closing_speed = -float(np.dot(rel_vel, line_vec))
 
             if closing_speed > 1e-3:
                 ttc = relative_distance / closing_speed

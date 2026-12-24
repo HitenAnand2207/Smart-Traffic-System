@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "api", "runtimeExecutable": "web/.venv/Scripts/python.exe", "runtimeArgs": ["-m", "uvicorn", "api.index:app", "--app-dir", "web", "--port", "8010"], "port": 8010 },
+    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "web", "run", "preview", "--", "--port", "4173", "--strictPort"], "port": 4173 }
+  ]
+}

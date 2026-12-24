@@ -69,6 +69,10 @@ class SpeedEstimator:
         self.vehicle_trajectories = {
             k: v for k, v in self.vehicle_trajectories.items() if k in current_positions
         }
+        # Otherwise vehicles that left the frame keep skewing averages and "stalled" alerts
+        self.vehicle_speeds = {
+            k: v for k, v in self.vehicle_speeds.items() if k in current_positions
+        }
     
     def _calculate_speed(self, trajectory: List[Dict]) -> Dict:
         """

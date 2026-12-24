@@ -19,11 +19,13 @@ class TrafficAnalytics:
         self.peak_vehicles = 0
         self.average_vehicles = []
 
-    def update_analytics(self, detections, frame_time: float = None):
+    def update_analytics(self, detections, frame_time: float = None, frame_height: int = None):
         """
         Update analytics with current detections.
         """
         self.frame_count += 1
+        # STOP_LINE_Y is a fraction of the frame; positions are in pixels
+        self.stop_line_px = config.STOP_LINE_Y * frame_height if frame_height else None
 
         current_vehicle_count = 0
         for tracker_id, class_id, box in zip(
@@ -53,6 +55,10 @@ class TrafficAnalytics:
             if len(self.vehicle_history[tracker_id]) > 30:
                 self.vehicle_history[tracker_id].pop(0)
 
+        # Forget vehicles that have left, so "active" means currently in view
+        active = set(detections.tracker_id)
+        self.vehicle_history = {k: v for k, v in self.vehicle_history.items() if k in active}
+
         # Track statistics
         self.average_vehicles.append(current_vehicle_count)
         if len(self.average_vehicles) > 300:  # Keep 10 seconds at 30fps
@@ -65,18 +71,12 @@ class TrafficAnalytics:
         """
         Check for traffic violations (e.g., crossing stop line when RED).
         """
-        # Dummy violation detection - can be extended with actual rules
-        # For now, we'll check if vehicles cross predefined stop lines
-        stop_line_y = config.STOP_LINE_Y
-
-        if center[1] > stop_line_y * 0.95:  # Close to or past stop line
-            # Check if this is a new violation (not already logged)
-            if tracker_id not in self.recorded_ids or (
-                tracker_id in self.vehicle_history
-                and len(self.vehicle_history[tracker_id]) > 0
-                and self.vehicle_history[tracker_id][-1][1] > stop_line_y
-            ):
-                self.log_violation(tracker_id, "crossing_stop_line", class_id)
+        # Counts each downward crossing once. There is no signal state yet, so this
+        # is a line-crossing count rather than proof of running a red light.
+        history = self.vehicle_history[tracker_id]
+        line = self.stop_line_px
+        if line is not None and len(history) >= 2 and history[-2][1] <= line < center[1]:
+            self.log_violation(tracker_id, "crossing_stop_line", class_id)
 
     def log_violation(self, tracker_id, v_type, class_id):
         """
