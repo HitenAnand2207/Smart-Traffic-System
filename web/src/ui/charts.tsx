@@ -12,7 +12,7 @@ export function CountChart({ series, forecast = [] }: { series: Pick<Sample, 'at
   const t0 = series[0].at
   const last = series[series.length - 1]
   const t1 = last.at + forecast.length * 1000
-  const top = Math.max(5, Math.ceil(Math.max(...series.map((s) => s.count), ...forecast) / 5) * 5)
+  const top = Math.max(4, Math.ceil(Math.max(...series.map((s) => s.count), ...forecast) / 4) * 4) // even, so the middle label is a whole vehicle
   const x = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (W - PAD.l - PAD.r)
   const y = (v: number) => H - PAD.b - (v / top) * (H - PAD.t - PAD.b)
   const line = series.map((s, i) => `${i ? 'L' : 'M'}${x(s.at).toFixed(1)} ${y(s.count).toFixed(1)}`).join('')
