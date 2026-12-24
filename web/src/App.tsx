@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { api, toReport, type User } from './api'
 import { bestCamera, CAMERAS, CITIES, describe, isDay, toSource, type Camera } from './cameras'
 import type { Snapshot } from './engine/analytics'
 import { Monitor, type Layers, type Status } from './engine/monitor'
+import { saveReport, toReport } from './reports'
 import { About } from './ui/About'
-import { AccountDialog } from './ui/AccountDialog'
 import { Bars, CountChart } from './ui/charts'
 import { Reports } from './ui/Reports'
 
@@ -24,8 +23,6 @@ function download(name: string, text: string) {
 
 export function App() {
   const [page, setPage] = useState<Page>('live')
-  const [user, setUser] = useState<User | null>(null)
-  const [dialog, setDialog] = useState<{ reason?: string; then?: () => void } | null>(null)
   const [current, setCurrent] = useState<Camera | Own>(() => bestCamera())
   const [offline, setOffline] = useState<ReadonlySet<string>>(new Set())
   const [snap, setSnap] = useState<Snapshot | null>(null)
@@ -38,8 +35,6 @@ export function App() {
   const monitor = useRef<Monitor | null>(null)
   const fileUrl = useRef('')
   const chosen = useRef(false) // the visitor picked this camera, so don't swap it silently
-
-  useEffect(() => { api.me().then(setUser, () => { /* no backend: the demo still works */ }) }, [])
 
   useEffect(() => {
     const m = new Monitor(video.current!, canvas.current!, (s, st) => { setSnap(s); setStatus(st) })
@@ -93,14 +88,14 @@ export function App() {
     monitor.current?.open({ kind: 'file', url: fileUrl.current })
   }
 
-  async function save() {
+  function save() {
     if (!snap) return
-    const data = toReport(snap) // freeze now: the feed keeps moving while they sign up
-    const send = async () => {
-      try { await api.saveReport(current.name.slice(0, 120), data); setNotice('Report saved. Find it under Saved reports.') } catch (e) { setNotice((e as Error).message) }
+    try {
+      saveReport(current.name, toReport(snap))
+      setNotice('Report saved in this browser. Find it under Saved reports.')
+    } catch {
+      setNotice('Your browser blocked saving. Use Download CSV instead.')
     }
-    if (user) await send()
-    else setDialog({ reason: 'Create an account to save this report. It has been captured and will be saved as soon as you’re in.', then: send })
   }
 
   const exportCsv = () => snap && download('traffic.csv', 'time,vehicles,speed_kmh,congestion\n' + snap.series.map((s) => `${new Date(s.at).toISOString()},${s.count},${s.speed.toFixed(1)},${s.congestion.toFixed(2)}`).join('\n'))
@@ -121,9 +116,6 @@ export function App() {
             <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => setPage(id)}>{label}</button>
           ))}
         </nav>
-        {user
-          ? <div className="who"><span>{user.name}</span><button onClick={() => api.logout().then(() => setUser(null), (e: Error) => setNotice(e.message))}>Sign out</button></div>
-          : <button className="who" onClick={() => setDialog({})}>Sign in</button>}
       </header>
 
       <main hidden={page !== 'live'}>
@@ -222,10 +214,8 @@ export function App() {
         )}
       </main>
 
-      {page === 'reports' && <main><Reports user={user} onSignIn={() => setDialog({})} onSignedOut={() => { setUser(null); setPage('live') }} /></main>}
+      {page === 'reports' && <main><Reports /></main>}
       {page === 'about' && <main><About /></main>}
-
-      {dialog && <AccountDialog reason={dialog.reason} onClose={() => setDialog(null)} onDone={(u) => { setUser(u); setDialog(null); dialog.then?.() }} />}
     </>
   )
 }

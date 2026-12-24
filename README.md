@@ -6,14 +6,14 @@ Watch live public road cameras in London, California and Singapore while a vehic
 
 There are two apps in this repository:
 
-- **`web/`** is the hosted demo: React and TypeScript, YOLOv8 on ONNX Runtime (WebGPU, with a WebAssembly fallback), and a FastAPI backend for accounts and saved reports. [DEPLOY.md](DEPLOY.md) explains how to host it free.
+- **`web/`** is the hosted demo: React and TypeScript, YOLOv8 on ONNX Runtime (WebGPU, with a WebAssembly fallback), and a small FastAPI image relay. No sign-in needed. [DEPLOY.md](DEPLOY.md) explains how to host it free.
 - **`app.py`** is the original Streamlit dashboard for analysing video files locally in Python. The rest of this page describes it.
 
 ## Engineering notes on the web app
 
 - **No inference server.** Detection runs in a Web Worker on the visitor's device, so hosting is free, load doesn't grow with visitors, and webcam video never leaves the computer.
 - **Speed is tested against the real road.** The road plane is learned from apparent car sizes. On the calibrated camera, `web/tests/speed.test.ts` requires the median estimate to be within 15% of the speed implied by lane markings 9 m apart. Uncalibrated cameras are labelled as rough.
-- **Accounts:** scrypt password hashes, revocable sessions stored only as hashes, HttpOnly cookies, rate limiting, and full account deletion.
+- **Private by design:** no accounts, no database. Saved reports stay in the visitor's browser.
 - **It follows the sun.** The opening camera is one in daylight, dead cameras are skipped, and a labelled recording is the last resort.
 
 ## The Streamlit dashboard
@@ -104,7 +104,7 @@ The sidebar mode selector includes:
 
 | Path | Contents |
 | --- | --- |
-| `web/` | The hosted demo: `src/` interface and detection engine, `api/` accounts backend, `tests/` |
+| `web/` | The hosted demo: `src/` interface and detection engine, `api/` image relay, `tests/` |
 | `app.py`, `config.py`, `src/` | The Streamlit dashboard and its analytics modules |
 | `docs/streamlit/` | Guides written for the Streamlit dashboard, version 2 |
 | `DEPLOY.md` | Free hosting, step by step |

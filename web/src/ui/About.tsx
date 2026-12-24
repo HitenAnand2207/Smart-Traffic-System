@@ -13,7 +13,7 @@ export function About() {
       <h2>What to trust</h2>
       <p>Counts are solid in daylight and weaker at night, in rain, or far from the camera. Speeds need care. The app learns the slope of the road from how large cars look at different distances, but it can’t know how far a camera is zoomed in. At Park Mead that was measured from the lane markings, and the median estimate there is within 15% of the speed those markings show. Every other camera is uncalibrated, and its speed could be off by half or more. Treat events as prompts to look, not as proof of an incident.</p>
       <h2>Privacy</h2>
-      <p>Your webcam and uploaded videos stay on your device. Accounts store a name, an email address, a scrypt-hashed password and the reports you save. Delete the account and all of it goes.</p>
+      <p>There are no accounts. Your webcam, the videos you open and the reports you save all stay on your device.</p>
       <h2>Sources</h2>
       <p>London: powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016, and Geomni UK Map data © and database rights 2019. California: Caltrans. Singapore: Land Transport Authority via data.gov.sg, under the Singapore Open Data Licence. Detector: Ultralytics YOLOv8, AGPL-3.0.</p>
       <p><a href="https://github.com/HitenAnand2207/Smart-Traffic-System">Source code on GitHub</a></p>
