@@ -108,3 +108,9 @@ The sidebar mode selector includes:
 | `app.py`, `config.py`, `src/` | The Streamlit dashboard and its analytics modules |
 | `docs/streamlit/` | Guides written for the Streamlit dashboard, version 2 |
 | `DEPLOY.md` | Free hosting, step by step |
+
+## License
+
+Copyright © 2026 Hiten Anand. Licensed under the [GNU Affero General Public License v3.0](LICENSE), the same license as the Ultralytics YOLOv8 model this project uses. If you run a modified version as a public website, you must offer its source code to visitors.
+
+Camera footage and map data belong to their providers, listed on the site's About page, and are not covered by this license.

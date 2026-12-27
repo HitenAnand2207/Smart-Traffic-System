@@ -404,7 +404,7 @@ regions = generator.get_congestion_index_by_region()
 
 ## 📜 License
 
-This project uses YOLOv8 (GPL-3.0) and other open-source libraries.
+This project is licensed under [AGPL-3.0](../../LICENSE). It uses YOLOv8 (AGPL-3.0) and other open-source libraries.
 
 ---
 
